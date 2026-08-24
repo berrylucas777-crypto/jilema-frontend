@@ -27,6 +27,14 @@
 
 当前底部导航固定为：`暨了么 / 选课备考 / 通知 / 我的`，全局发布按钮位于四个入口正中间，通知位于发布按钮右侧。二手集市、校园拼车、校园跑腿和 MatchLab 均从“我的 → 校园功能”进入。
 
+## 设计规范
+
+- 统一入口：[`DESIGN.md`](./DESIGN.md)
+- 唯一设计规范来源：[`docs/design-system/`](./docs/design-system/README.md)
+- 带来源与使用边界的设计研究：[`docs/design-references/`](./docs/design-references/README.md)
+
+后续 AI Agent 和开发者应先读取 `PRODUCT.md` 与 `docs/design-system/README.md`；外部参考只用于追溯依据，不能覆盖已经确认的产品结构。
+
 ## 版本规则
 
 1. `index.html` 是可以直接预览的构建产物，也是 GitHub Pages 的入口。

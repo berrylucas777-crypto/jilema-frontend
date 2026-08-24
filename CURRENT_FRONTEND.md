@@ -11,7 +11,8 @@
 ## 本版依据
 
 - 产品正本：[`PRODUCT.md`](./PRODUCT.md)
-- 修改清单：[`CONTRIBUTION_AND_LOW_PRESSURE_UI_PLAN.md`](./CONTRIBUTION_AND_LOW_PRESSURE_UI_PLAN.md)
+- 当前社区与贡献规范：[`docs/design-system/content-and-community.md`](./docs/design-system/content-and-community.md)
+- 历史分析归档：[`docs/design-references/historical/contribution-and-low-pressure-plan-20260809.md`](./docs/design-references/historical/contribution-and-low-pressure-plan-20260809.md)
 
 本版已把课程评价、资料上传和有效回答的贡献路径前置，并以“帮助了多少同学”作为主要反馈；积分与称号保留为辅助成长机制。问答帖子的人物信息位于正文上方，“选课”和“备考”使用同一位置的搜索与模式切换结构。
 

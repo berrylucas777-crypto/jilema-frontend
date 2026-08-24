@@ -2139,6 +2139,21 @@
         gap: var(--op-sp-4);
       }
 
+      .review-course-picker .library-search {
+        border: 1px solid transparent;
+        transition: border-color var(--op-t-fast) var(--op-ease), background var(--op-t-fast) var(--op-ease), box-shadow var(--op-t-fast) var(--op-ease);
+      }
+
+      .review-course-picker .library-search:focus-within {
+        border-color: color-mix(in srgb, var(--op-info) 58%, var(--op-line));
+        background: var(--op-surface);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--op-info) 10%, transparent);
+      }
+
+      .review-course-picker .library-search input:focus-visible {
+        outline: 0;
+      }
+
       .review-course-picker[hidden],
       .review-picker-group[hidden] {
         display: none;
@@ -3022,6 +3037,10 @@
         margin-top: var(--op-sp-2);
         color: var(--op-muted);
         font-size: var(--op-fs-sub);
+      }
+
+      .review-form-intro .points-reward-note {
+        margin-top: var(--op-sp-3);
       }
 
       .review-form-section {
@@ -10410,6 +10429,292 @@
         outline: 2px solid var(--op-accent);
         outline-offset: 2px;
       }
+
+      :is(#view-reviews, #view-review-compose, #review-detail-layer, #review-course-picker) {
+        --op-accent: var(--op-info);
+        --op-tint-accent: var(--op-tint-info);
+        --op-scene-review: var(--op-info);
+        --op-scene-review-tint: var(--op-tint-info);
+      }
+
+      /* 选课评价 V2：课程为主实体，老师作为课程内筛选。 */
+      .review-browse-controls {
+        display: flex;
+        margin: 0 var(--op-sp-5) var(--op-sp-4);
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--op-sp-2);
+      }
+
+      .review-type-filters,
+      .review-teacher-filter,
+      .review-form-choices {
+        display: flex;
+        min-width: 0;
+        gap: var(--op-sp-2);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .review-type-filters::-webkit-scrollbar,
+      .review-teacher-filter::-webkit-scrollbar,
+      .review-form-choices::-webkit-scrollbar {
+        display: none;
+      }
+
+      .review-type-filters button,
+      .review-teacher-filter button,
+      .review-form-choices button {
+        min-height: 40px;
+        padding: 0 var(--op-sp-3);
+        flex: 0 0 auto;
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-r-pill);
+        background: var(--op-card);
+        color: var(--op-muted);
+        font: inherit;
+        font-size: var(--op-fs-caption);
+        font-weight: 680;
+      }
+
+      .review-type-filters button[aria-pressed='true'],
+      .review-teacher-filter button[aria-pressed='true'],
+      .review-form-choices button[aria-pressed='true'] {
+        border-color: color-mix(in srgb, var(--op-scene-review) 45%, var(--op-line));
+        background: var(--op-tint-accent);
+        color: var(--op-accent);
+      }
+
+      .review-browse-controls > .review-sort {
+        min-height: 40px;
+        flex: 0 0 auto;
+      }
+
+      .course-teacher-line {
+        display: block;
+        overflow: hidden;
+        color: var(--op-muted);
+        font-size: var(--op-fs-caption);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .review-teacher-block {
+        padding: var(--op-sp-4);
+        border-bottom: 1px solid var(--op-line);
+      }
+
+      .review-teacher-filter {
+        margin-top: var(--op-sp-3);
+      }
+
+      .review-item-meta {
+        display: flex;
+        margin-top: var(--op-sp-2);
+        align-items: center;
+        gap: var(--op-sp-2);
+        color: var(--op-muted);
+        font-size: var(--op-fs-src);
+      }
+
+      .review-compose-course-row {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: var(--op-sp-3);
+      }
+
+      .review-compose-course-row > div {
+        min-width: 0;
+      }
+
+      .review-compose-course-row .plain-button {
+        min-height: 40px;
+        flex: 0 0 auto;
+      }
+
+      .review-add-teacher-link {
+        display: inline-flex;
+        min-height: 32px;
+        padding: 0;
+        align-items: center;
+        border: 0;
+        background: transparent;
+        color: var(--op-info);
+        font: inherit;
+        font-size: var(--op-fs-src);
+        font-weight: 680;
+      }
+
+      .review-new-teacher-panel {
+        display: flex;
+        margin-top: var(--op-sp-3);
+        gap: var(--op-sp-2);
+      }
+
+      .review-new-teacher-panel[hidden] {
+        display: none;
+      }
+
+      .review-new-teacher-panel input {
+        min-height: 44px;
+        padding: 0 var(--op-sp-3);
+        flex: 1 1 auto;
+        min-width: 0;
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-r-inner);
+        background: var(--op-card);
+        color: var(--op-ink);
+        font: inherit;
+        font-size: var(--op-fs-input);
+      }
+
+      .review-new-teacher-panel input:focus {
+        border-color: var(--op-scene-review);
+      }
+
+      .review-new-teacher-panel button {
+        min-width: 72px;
+        min-height: 44px;
+        border: 0;
+        border-radius: var(--op-r-inner);
+        background: var(--op-ink);
+        color: var(--op-surface);
+        font: inherit;
+        font-size: var(--op-fs-caption);
+        font-weight: 740;
+      }
+
+      .review-owner-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--op-sp-1);
+      }
+
+      .review-owner-actions button {
+        min-height: 34px;
+        padding: 0 var(--op-sp-2);
+        border: 0;
+        background: transparent;
+        color: var(--op-muted);
+        font: inherit;
+        font-size: var(--op-fs-src);
+        font-weight: 680;
+      }
+
+      .review-owner-actions button[data-confirming='true'] {
+        color: var(--op-danger);
+      }
+
+      .review-text-count {
+        margin-top: var(--op-sp-2);
+        color: var(--op-muted);
+        font-size: var(--op-fs-src);
+        text-align: right;
+      }
+
+      .review-request-trigger {
+        min-height: 48px;
+        border: 1px dashed color-mix(in srgb, var(--op-scene-review) 45%, var(--op-line));
+        border-radius: var(--op-r-card);
+        background: var(--op-tint-accent);
+        color: var(--op-accent);
+        font: inherit;
+        font-size: var(--op-fs-caption);
+        font-weight: 740;
+      }
+
+      .course-request-panel {
+        display: grid;
+        padding: var(--op-sp-4);
+        gap: var(--op-sp-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-r-card);
+        background: var(--op-card);
+      }
+
+      .course-request-panel[hidden] {
+        display: none;
+      }
+
+      .course-request-panel h3 {
+        font-size: var(--op-fs-title);
+      }
+
+      .course-request-panel p,
+      .course-request-panel small {
+        color: var(--op-muted);
+        font-size: var(--op-fs-src);
+      }
+
+      .course-request-panel label {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: baseline;
+        column-gap: var(--op-sp-2);
+        row-gap: var(--op-sp-2);
+        color: var(--op-ink);
+        font-size: var(--op-fs-caption);
+        font-weight: 700;
+      }
+
+      .course-request-panel label > small {
+        justify-self: end;
+        color: var(--op-faint);
+        font-size: var(--op-fs-src);
+        font-weight: 520;
+      }
+
+      .course-request-panel input,
+      .course-request-panel select {
+        grid-column: 1 / -1;
+        min-height: 44px;
+        padding: 0 var(--op-sp-3);
+        border: 1px solid var(--op-line);
+        border-radius: var(--op-r-inner);
+        background: var(--op-surface);
+        color: var(--op-ink);
+        font: inherit;
+        font-size: var(--op-fs-input);
+      }
+
+      .course-request-panel input:focus-visible,
+      .course-request-panel select:focus-visible {
+        border-color: color-mix(in srgb, var(--op-info) 58%, var(--op-line));
+        outline: 0;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--op-info) 10%, transparent);
+      }
+
+      .course-request-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: var(--op-sp-3);
+      }
+
+      .course-request-similar {
+        padding: var(--op-sp-3);
+        border-radius: var(--op-r-inner);
+        background: var(--op-surface);
+        color: var(--op-muted);
+        font-size: var(--op-fs-caption);
+        line-height: 1.5;
+      }
+
+      @media (max-width: 420px) {
+        .review-browse-controls {
+          margin-right: var(--op-sp-4);
+          margin-left: var(--op-sp-4);
+        }
+
+        .review-type-filters {
+          flex: 1 1 auto;
+        }
+
+        .course-request-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
     </style>
   </head>
   <body>
@@ -11134,7 +11439,7 @@
               </div>
               <span class="library-header-actions" aria-hidden="true"></span>
             </div>
-            <div class="review-discovery-heading"><span class="review-discovery-title"><strong id="review-discovery-title">选课发现</strong><small>浏览课程与老师的真实评价。</small></span><button class="review-ai-inline pressable" id="review-ai-inline" type="button">一键选课</button></div>
+            <div class="review-discovery-heading"><span class="review-discovery-title"><strong id="review-discovery-title">选课发现</strong><small>先找课程，再按老师查看真实评价。</small></span></div>
             <div class="exam-search-row">
               <label class="library-search exam-primary-search"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-search"></use></svg><input id="review-search-input" name="review-search" type="search" aria-label="搜索课程或老师" inputmode="search" enterkeyhint="search" placeholder="搜索课程或老师" autocomplete="off" /><button class="pressable" id="review-search-clear" type="button" aria-label="清空课程搜索"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-close"></use></svg></button></label>
             </div>
@@ -11143,15 +11448,17 @@
             <section class="review-shortlist-hero" data-open="false" aria-labelledby="review-saved-title">
               <button class="review-shortlist-trigger pressable" id="review-shortlist-trigger" type="button" aria-expanded="false" aria-controls="review-shortlist-body"><span class="review-shortlist-trigger-copy"><strong id="review-saved-title">我的备选</strong><small id="review-shortlist-summary">还没有备选 · 浏览课程时点书签加入</small></span><span class="review-shortlist-total" aria-label="备选课程数量"><strong id="shortlist-count">0</strong></span><svg class="review-shortlist-chevron" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chevron"></use></svg></button>
               <div class="review-shortlist-body" id="review-shortlist-body" hidden>
-                <div class="review-shortlist-empty"><strong id="review-shortlist-empty-title">还没有备选课程</strong><p id="review-shortlist-empty-copy">先从下面挑一门课。加入后可以在这里比较老师、考核和时间冲突。</p></div>
+                <div class="review-shortlist-empty"><strong id="review-shortlist-empty-title">还没有备选课程</strong><p id="review-shortlist-empty-copy">先从下面挑一门课，之后可以在这里集中查看。</p></div>
                 <div class="review-shortlist-list" id="review-shortlist-list" aria-label="我的备选课程" hidden></div>
-                <div class="review-shortlist-actions"><button class="pressable" id="review-shortlist-grade-pick" type="button">按年级专业一键选课</button><button class="review-shortlist-primary pressable" id="review-shortlist-arrange" type="button" disabled data-toast="先加入一门备选课程，再开始整理课表">整理课表</button></div>
               </div>
             </section>
-            <section class="review-directory" id="review-directory" aria-label="课程目录">
-              <div class="review-directory-head"><span>课程目录</span><small id="review-directory-hint">点击任一级修改</small></div>
-              <div class="review-directory-path" id="review-directory-path" aria-label="当前课程路径"></div>
-              <div class="review-directory-popover" id="review-directory-popover" role="listbox" hidden></div>
+            <section class="review-browse-controls" aria-label="课程筛选与排序">
+              <div class="review-type-filters" id="review-type-filters" role="group" aria-label="课程类型">
+                <button class="pressable" type="button" data-review-type="all" aria-pressed="true">全部课程</button>
+                <button class="pressable" type="button" data-review-type="general" aria-pressed="false">通识 / 公共课</button>
+                <button class="pressable" type="button" data-review-type="professional" aria-pressed="false">专业课</button>
+              </div>
+              <button class="review-sort pressable" id="review-course-sort" type="button" aria-label="课程排序，当前评价最多"><span>评价最多</span><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-down"></use></svg></button>
             </section>
             <div class="course-review-list" id="course-review-list"></div>
             <div class="empty-state scene-review" id="course-review-empty" hidden><span class="round-symbol"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-jile-face"></use></svg></span><h2 id="course-review-empty-title">没有匹配的课程</h2><p id="course-review-empty-copy">小暨暂时没找到对应课程；换一个课程名或老师姓名再试试。</p><div class="empty-actions"><button class="plain-button pressable" id="review-empty-clear" type="button">清空筛选</button></div></div>
@@ -11544,7 +11851,8 @@
         <section class="review-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="review-detail-dialog-title">
           <header class="page-header glass"><button class="back-button pressable" id="review-detail-close" type="button" aria-label="关闭课程评价详情"><svg width="23" height="23" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-close"></use></svg></button><span class="page-title"><strong id="review-detail-dialog-title">课程详情</strong><small id="review-detail-comment-count">9 条公开评价</small></span><button class="icon-button pressable" type="button" aria-label="更多操作" data-toast="可以反馈课程名、举报评价或查看隐私说明"><svg width="20" height="20" fill="currentColor"><use href="#i-more"></use></svg></button></header>
           <div class="review-detail-scroll" id="review-detail-scroll">
-            <section class="review-course-hero"><div class="review-course-head"><div><h1 id="review-detail-course">中国文化史</h1><p id="review-detail-teachers">焦鹏 · 2 学分 · 人文学院</p></div><span class="hero-score" id="review-detail-score"><span class="hero-score-value"><strong>3.67</strong><small>/ 5</small></span><span class="hero-score-stars" id="review-hero-stars">★★★★☆</span><small id="review-detail-score-count">9 人真实评分</small></span></div></section>
+            <section class="review-course-hero"><div class="review-course-head"><div><h1 id="review-detail-course">中国文化史</h1><p id="review-detail-teachers">2 学分 · 通识</p></div><span class="hero-score" id="review-detail-score"><span class="hero-score-value"><strong>3.67</strong><small>/ 5</small></span><span class="hero-score-stars" id="review-hero-stars">★★★★☆</span><small id="review-detail-score-count">9 人真实评分</small></span></div></section>
+            <section class="review-teacher-block"><div class="review-summary-label"><strong>查看哪位老师的评价</strong><small>课程总评分不随筛选变化</small></div><div class="review-teacher-filter" id="review-teacher-filter" role="group" aria-label="按授课老师筛选评价"></div></section>
             <section class="review-summary-block"><div class="review-summary-label"><strong>评价摘要</strong><small id="review-summary-source">AI 归纳 · 请核对原评价</small></div><p id="review-detail-summary">多条评价提到闭卷、读书报告和较友好的给分；考试范围的说法存在差异，建议继续核对原评价。</p></section>
             <div class="review-detail-toolbar"><nav class="review-detail-tabs" id="review-detail-filters" aria-label="评价内容筛选"></nav><button class="review-sort pressable" id="review-detail-sort" type="button" aria-label="评价排序，当前最新发布"><span>最新发布</span><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-down"></use></svg></button></div>
             <div class="review-list" id="review-detail-list"></div>
@@ -11557,10 +11865,11 @@
 
       <section class="view" id="view-review-compose" data-view="review-compose" aria-label="发表课程评价" aria-hidden="true" inert>
         <div class="scroller review-form-scroller">
-          <header class="page-header glass"><button class="back-button pressable" type="button" data-back aria-label="返回课程详情"><svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-back"></use></svg></button><span class="page-title"><strong>写评价</strong><small id="review-form-course-small">中国文化史</small></span><button class="text-button pressable" id="review-submit-button" type="button">发布</button></header>
-          <section class="review-form-intro"><h1 id="review-form-course">评价 中国文化史</h1><p>不用写长评，先留下最值得下一位同学提前知道的一件事。</p><span class="points-reward-note">有效评价通过后 · +12 积分</span></section>
+          <header class="page-header glass"><button class="back-button pressable" type="button" data-back aria-label="返回课程详情"><svg width="25" height="25" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-back"></use></svg></button><span class="page-title"><strong id="review-form-title">写评价</strong><small id="review-form-course-small">中国文化史</small></span><button class="text-button pressable" id="review-submit-button" type="button">发布</button></header>
+          <section class="review-form-intro"><div class="review-compose-course-row"><div><h1 id="review-form-course">评价 中国文化史</h1><p id="review-form-course-meta">2 学分 · 通识</p></div><button class="plain-button pressable" type="button" data-open-review-picker>更换课程</button></div><span class="points-reward-note">评价通过后可得 12 积分</span></section>
+          <section class="review-form-section"><div class="review-form-label"><strong>授课老师</strong><small>必选</small></div><div class="review-form-choices" id="review-form-teachers" role="group" aria-label="选择授课老师"></div><button class="review-add-teacher-link pressable" type="button" data-open-new-teacher>找不到相应老师？点击添加新老师</button><div class="review-new-teacher-panel" id="review-new-teacher-panel" hidden><input id="review-new-teacher-input" type="text" maxlength="40" autocomplete="off" aria-label="新授课老师姓名" placeholder="请输入授课老师姓名" /><button class="pressable" id="review-new-teacher-confirm" type="button">确定</button></div></section>
           <section class="review-form-section"><div class="review-form-label"><strong>总体评分</strong><small>必填</small></div><div class="rating-picker" id="review-rating-picker" role="group" aria-label="总体评分"><button class="pressable" type="button" data-review-rating="1" aria-label="1 星" aria-pressed="false">★</button><button class="pressable" type="button" data-review-rating="2" aria-label="2 星" aria-pressed="false">★</button><button class="pressable" type="button" data-review-rating="3" aria-label="3 星" aria-pressed="false">★</button><button class="pressable" type="button" data-review-rating="4" aria-label="4 星" aria-pressed="false">★</button><button class="pressable" type="button" data-review-rating="5" aria-label="5 星" aria-pressed="false">★</button></div><div class="rating-label" id="review-rating-label">尚未评分</div></section>
-          <section class="review-form-section"><div class="review-form-label"><strong>给下一位选这门课的同学留一句话</strong><small>必填 · 不超过 2000 字</small></div><textarea class="review-textarea" id="review-text-input" name="review" aria-label="一句话课程体验" aria-describedby="review-form-error" autocomplete="off" maxlength="2000" placeholder="最值得提前知道的一件事是什么？" required></textarea><details class="review-optional"><summary>再补充一点（可选）</summary><div class="review-optional-fields"><label class="review-optional-field">避雷点<input id="review-avoid-input" name="review-avoid" type="text" autocomplete="off" maxlength="120" placeholder="例如：展示较多，怕上台要慎选" /></label><label class="review-optional-field">适合谁<input id="review-fit-input" name="review-fit" type="text" autocomplete="off" maxlength="120" placeholder="例如：想学实用技能的同学" /></label><label class="review-optional-field">备考建议<input id="review-study-input" name="review-study" type="text" autocomplete="off" maxlength="120" placeholder="例如：平时作业认真做，考前两周复习" /></label></div></details><p class="review-form-error" id="review-form-error" role="alert" hidden>请先完成评分并写下一句话体验。</p></section>
+<section class="review-form-section"><div class="review-form-label"><strong>你觉得这门课怎么样？</strong><small>必填 · 10–500 字</small></div><textarea class="review-textarea" id="review-text-input" name="review" aria-label="课程评价内容" aria-describedby="review-form-error review-text-count" autocomplete="off" minlength="10" maxlength="500" required></textarea><div class="review-text-count" id="review-text-count">0 / 500</div><p class="review-form-error" id="review-form-error" role="alert" hidden>请先完成评分并写下你的评价。</p></section>
         </div>
       </section>
 
@@ -11676,7 +11985,7 @@
                   <p class="form-points-hint" id="sheet-points-hint" hidden></p>
                   <p class="resource-destination" id="resource-destination" hidden></p>
                   <div class="topic-chips" id="topic-chips" aria-label="内容分类"></div>
-                  <section class="review-course-picker" id="review-course-picker" aria-label="选择要评价的课程" hidden><label class="library-search"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-search"></use></svg><input id="review-picker-search" name="review-picker-search" type="search" aria-label="搜索要评价的课程或老师" inputmode="search" enterkeyhint="search" placeholder="搜索课程或老师…" autocomplete="off" /></label><section class="review-picker-group" id="review-picker-recent-group"><h3>最近修读</h3><div class="review-picker-list" id="review-picker-recent"></div></section><section class="review-picker-group" id="review-picker-related-group"><h3>专业相关</h3><div class="review-picker-list" id="review-picker-related"></div></section><section class="review-picker-group" id="review-picker-saved-group"><h3>已加入备选</h3><div class="review-picker-list" id="review-picker-saved"></div></section><section class="review-picker-group" id="review-picker-search-group" hidden><h3>搜索结果</h3><div class="review-picker-list" id="review-picker-search-results"></div></section></section>
+                  <section class="review-course-picker" id="review-course-picker" aria-label="选择要评价的课程" hidden><label class="library-search"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-search"></use></svg><input id="review-picker-search" name="review-picker-search" type="search" aria-label="搜索要评价的课程、课程代码或老师" inputmode="search" enterkeyhint="search" placeholder="搜索课程、课程代码或老师…" autocomplete="off" /></label><section class="review-picker-group" id="review-picker-recent-group"><h3>最近修读</h3><div class="review-picker-list" id="review-picker-recent"></div></section><section class="review-picker-group" id="review-picker-related-group"><h3>专业相关</h3><div class="review-picker-list" id="review-picker-related"></div></section><section class="review-picker-group" id="review-picker-saved-group"><h3>已加入备选</h3><div class="review-picker-list" id="review-picker-saved"></div></section><section class="review-picker-group" id="review-picker-search-group" hidden><h3>搜索结果</h3><div class="review-picker-list" id="review-picker-search-results"></div></section><button class="review-request-trigger pressable" type="button" data-open-course-request>找不到课程？申请添加课程</button><section class="course-request-panel" id="course-request-panel" hidden><div><h3>申请添加新课程</h3><p>提交后进入待审核，审核通过前也可以继续填写评价。</p></div><label>课程名称 <small>必填</small><input id="course-request-name" type="text" maxlength="80" autocomplete="off" placeholder="例如：大学计算机基础" /></label><label>课程代码 <small>推荐填写</small><input id="course-request-code" type="text" maxlength="40" autocomplete="off" placeholder="例如：CST1001" /></label><div class="course-request-grid"><label>学分 <small>选填</small><input id="course-request-credits" type="text" maxlength="16" autocomplete="off" placeholder="例如：2" /></label><label>课程类型 <small>选填</small><select id="course-request-type"><option value="">暂不确定</option><option value="general">通识 / 公共课</option><option value="professional">专业课</option></select></label></div><label>授课老师 <small>必填</small><input id="course-request-teacher" type="text" maxlength="40" autocomplete="off" aria-required="true" placeholder="例如：王勇杰" required /></label><div class="course-request-similar" id="course-request-similar" hidden></div><button class="filled-button pressable" id="course-request-submit" type="button">提交申请并继续评价</button></section></section>
                   <div class="form-editor">
                     <input id="sheet-subject" name="subject" type="text" aria-label="发布标题" placeholder="一句话写清你的问题" autocomplete="off" />
                     <textarea id="sheet-body-input" name="body" aria-label="发布正文" placeholder="说清楚课程、时间和你已经尝试过什么，更容易收到准确回答。" autocomplete="off"></textarea>
@@ -12033,7 +12342,7 @@
         // “专业”在旧数据中缺失时必须保留“专业信息待补”，不得根据课程名猜测。
         const courseReviewData = [
           {
-            id: 'computer-fundamentals', course: '大学计算机基础', displayTeacher: '王勇杰', category: 'general', categoryLabel: '公共基础课', credits: '2 学分', school: '信息科学技术学院', major: '专业信息待补', commentCount: 31, rating: 4.6, ratingCount: 31,
+            id: 'computer-fundamentals', course: '大学计算机基础', code: 'CST1001', displayTeacher: '王勇杰', category: 'general', categoryLabel: '公共基础课', credits: '2 学分', school: '信息科学技术学院', major: '专业信息待补', commentCount: 31, rating: 4.6, ratingCount: 31,
             exam: '闭卷', grade: '给分高', attendance: '签到不管', groupWork: '无', tags: ['闭卷', '给分高', '签到不管'],
             summary: '结构化课程情报显示考核以闭卷为主，复习范围覆盖较全面；多数评价认为给分较友好、签到管理宽松，小组作业较少。',
             filterCounts: { all: 31, 'grade-high': 18, 'grade-mid': 8, 'grade-low': 5, 'attendance-free': 22, group: 3 },
@@ -12047,7 +12356,7 @@
             recaps: [],
           },
           {
-            id: 'culture-history', course: '中国文化史', displayTeacher: '焦鹏', category: 'general', categoryLabel: '通识', credits: '2 学分', school: '人文学院', major: '专业信息待补', commentCount: 9, rating: 3.67, ratingCount: 9,
+            id: 'culture-history', course: '中国文化史', code: 'GEH2103', displayTeacher: '焦鹏', category: 'general', categoryLabel: '通识', credits: '2 学分', school: '人文学院', major: '专业信息待补', commentCount: 9, rating: 3.67, ratingCount: 9,
             exam: '闭卷', grade: '给分高', attendance: '有签到', tags: ['闭卷', '给分高', '有签到'],
             summary: '多条评价提到闭卷、读书报告和较友好的给分；考试范围的说法存在差异，建议继续核对原评价。',
             teachers: [{ name: '焦鹏', rating: 3.67, ratingCount: 9, exam: '闭卷', grade: '给分高', attendance: '有签到' }],
@@ -12059,7 +12368,7 @@
             recaps: [{ author: '校友评价', time: '历史评价', content: '读书报告和指定阅读会进入期末考核，具体范围以当学期课堂说明为准。' }],
           },
           {
-            id: 'cpp', course: 'c++', displayTeacher: '龚雪沅', category: 'professional', categoryLabel: '专业课', credits: '3 学分', school: '智能科学与工程学院', major: '专业信息待补', commentCount: 9, rating: 3.38, ratingCount: 8,
+            id: 'cpp', course: 'C++ 程序设计', code: 'CST2002', displayTeacher: '龚雪沅', category: 'professional', categoryLabel: '专业课', credits: '3 学分', school: '智能科学与工程学院', major: '专业信息待补', commentCount: 9, rating: 3.38, ratingCount: 8,
             exam: '暂未补充', grade: '暂未补充', attendance: '暂未补充', tags: ['课堂有回放', '考核待补', '签到待补'],
             summary: '多条评价提到课堂有回放，老师讲课和给分反馈较积极；结构化的考核与签到信息仍待补充。',
             teachers: [{ name: '龚雪沅', rating: 3.38, ratingCount: 8, exam: '暂未补充', grade: '暂未补充', attendance: '暂未补充' }],
@@ -12071,7 +12380,7 @@
             recaps: [],
           },
           {
-            id: 'financial-markets', course: '金融市场学', displayTeacher: '黄卫华', category: 'professional', categoryLabel: '专业课', credits: '3 学分', school: '国际商学院', major: '金融工程', commentCount: 9, rating: 3.22, ratingCount: 9,
+            id: 'financial-markets', course: '金融市场学', code: 'FIN3014', displayTeacher: '黄卫华', category: 'professional', categoryLabel: '专业课', credits: '3 学分', school: '国际商学院', major: '金融工程', commentCount: 9, rating: 3.22, ratingCount: 9,
             exam: '闭卷', grade: '暂未补充', attendance: '有签到', tags: ['闭卷', '有签到', '作业多'],
             summary: '评价提到学习通签到和课后作业，考试需要掌握课后题；同学对课程体验与给分的看法分化明显。',
             teachers: [{ name: '黄卫华', rating: 3.22, ratingCount: 9, exam: '闭卷', grade: '暂未补充', attendance: '有签到' }],
@@ -12137,11 +12446,11 @@
         ]
 
         const reviewState = {
-          search: '', courseId: 'computer-fundamentals', detailTab: 'all', detailSort: 'latest', savedIds: new Set(), shortlistOpen: false, submitRun: 0,
+          search: '', courseId: 'computer-fundamentals', courseType: 'all', courseSort: 'popular', teacherFilter: 'all', detailTab: 'all', detailSort: 'latest', savedIds: new Set(), shortlistOpen: false, submitRun: 0,
           directory: { school: '国际商学院', major: '金融工程', course: '金融市场学', teacher: '黄卫华', openLevel: '' },
         }
 
-        const reviewDraft = { rating: 0, teacher: '' }
+        const reviewDraft = { rating: 0, teacher: '', teacherIsNew: false, editingId: '' }
         let aiStep = 1
         let aiRun = 0
 
@@ -12317,7 +12626,7 @@
           review: {
             title: '评价一门上过的课',
             helper: '先选择课程，再留下一句真正有用的上课体验。',
-            reward: '有效评价通过后 +12 积分',
+            reward: '评价通过后可得 12 积分',
             chips: [],
             subject: '',
             body: '',
@@ -13245,8 +13554,27 @@
           return visible.map((tag) => `<span class="tiny-pill">${escapeHTML(tag)}</span>`).join('')
         }
 
-        function reviewPickerCourseMarkup(course) {
-          return `<button class="review-picker-course pressable" type="button" data-review-pick-course="${escapeHTML(course.id)}"><span><strong>${escapeHTML(course.course)}</strong><small>${escapeHTML(course.displayTeacher)} · ${escapeHTML(course.categoryLabel)}</small></span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chevron"></use></svg></button>`
+        function teacherNames(course) {
+          return [...new Set((course.teachers || []).map((teacher) => teacher.name).filter(Boolean))]
+        }
+
+        function teacherHintForCourse(course, query = reviewState.search) {
+          const normalized = String(query || '').trim().toLowerCase()
+          if (!normalized) return ''
+          return teacherNames(course).find((name) => name.toLowerCase().includes(normalized)) || ''
+        }
+
+        function teacherSummary(course) {
+          const names = teacherNames(course)
+          if (!names.length) return '授课老师未知'
+          if (names.length === 1) return names[0]
+          return `${names[0]}等 ${names.length} 位老师`
+        }
+
+        function reviewPickerCourseMarkup(course, query = '') {
+          const teacherHint = teacherHintForCourse(course, query)
+          const meta = [course.code, course.credits, course.categoryLabel, teacherSummary(course)].filter(Boolean).join(' · ')
+          return `<button class="review-picker-course pressable" type="button" data-review-pick-course="${escapeHTML(course.id)}" data-review-teacher-hint="${escapeHTML(teacherHint)}"><span><strong>${escapeHTML(course.course)}</strong><small>${escapeHTML(meta)}</small></span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chevron"></use></svg></button>`
         }
 
         function renderReviewCoursePicker(query = '') {
@@ -13256,7 +13584,7 @@
           const related = courseReviewData.filter((course) => course.category === 'professional' && !recentIds.includes(course.id)).slice(0, 4)
           const saved = courseReviewData.filter((course) => reviewState.savedIds.has(course.id))
           const matches = normalized
-            ? courseReviewData.filter((course) => [course.course, course.displayTeacher, course.school].join(' ').toLowerCase().includes(normalized)).slice(0, 8)
+            ? courseReviewData.filter((course) => [course.course, course.code, course.displayTeacher, ...teacherNames(course)].join(' ').toLowerCase().includes(normalized)).slice(0, 8)
             : []
           const groups = [
             ['review-picker-recent-group', 'review-picker-recent', recent],
@@ -13265,149 +13593,127 @@
           ]
           groups.forEach(([groupId, listId, courses]) => {
             document.querySelector(`#${groupId}`).hidden = Boolean(normalized) || courses.length === 0
-            document.querySelector(`#${listId}`).innerHTML = courses.map(reviewPickerCourseMarkup).join('')
+            document.querySelector(`#${listId}`).innerHTML = courses.map((course) => reviewPickerCourseMarkup(course)).join('')
           })
           const searchGroup = document.querySelector('#review-picker-search-group')
           searchGroup.hidden = !normalized
           document.querySelector('#review-picker-search-results').innerHTML = matches.length
-            ? matches.map(reviewPickerCourseMarkup).join('')
-            : '<p class="profile-list-note">没有找到这门课，可以换老师姓名或课程简称。</p>'
+            ? matches.map((course) => reviewPickerCourseMarkup(course, query)).join('')
+            : '<p class="profile-list-note">没有找到对应课程。请先看看是否有同名或相似课程，也可以在下方申请添加。</p>'
+          updateCourseRequestSimilar(query)
         }
 
-        function reviewGapLabel(course) {
-          if (course.commentCount <= 2) return `只有 ${course.commentCount} 条评价 · 帮这门课补一句`
-          if ([course.displayTeacher, course.exam, course.grade, course.attendance].some((value) => String(value || '').includes('待补'))) return '还有课程情报待补 · 留下真实体验'
-          return ''
+        function updateCourseRequestSimilar(query = '') {
+          const input = document.querySelector('#course-request-name')
+          const normalized = String(input?.value || query || '').trim().toLowerCase()
+          const panel = document.querySelector('#course-request-similar')
+          if (!panel) return
+          const similar = normalized.length >= 2
+            ? courseReviewData.filter((course) => course.course.toLowerCase().includes(normalized) || normalized.includes(course.course.toLowerCase())).slice(0, 3)
+            : []
+          panel.hidden = similar.length === 0
+          panel.innerHTML = similar.length ? `<strong>请先确认不是这些已有课程：</strong><br>${similar.map((course) => escapeHTML(`${course.course}${course.code ? `（${course.code}）` : ''}`)).join('、')}` : ''
+        }
+
+        function toggleCourseRequestPanel() {
+          const panel = document.querySelector('#course-request-panel')
+          panel.hidden = !panel.hidden
+          if (!panel.hidden) {
+            const pickerValue = document.querySelector('#review-picker-search').value.trim()
+            const nameInput = document.querySelector('#course-request-name')
+            if (!nameInput.value) nameInput.value = pickerValue
+            updateCourseRequestSimilar()
+            nameInput.focus()
+          }
+        }
+
+        function submitCourseRequest() {
+          const nameInput = document.querySelector('#course-request-name')
+          const courseName = nameInput.value.trim()
+          if (!courseName) {
+            showToast('请先填写课程名称')
+            nameInput.focus()
+            return
+          }
+          const code = document.querySelector('#course-request-code').value.trim()
+          const duplicate = courseReviewData.find((course) => course.course.toLowerCase() === courseName.toLowerCase() && (!code || course.code?.toLowerCase() === code.toLowerCase()))
+          if (duplicate) {
+            reviewState.courseId = duplicate.id
+            showToast('已找到同名课程，直接进入评价')
+            dismissTransientOverlay('create-sheet', { afterClose: () => navigate('review-compose', { reviewCourse: duplicate.id }) })
+            return
+          }
+          const creditsValue = document.querySelector('#course-request-credits').value.trim()
+          const category = document.querySelector('#course-request-type').value || 'general'
+          const teacherInput = document.querySelector('#course-request-teacher')
+          const teacherValue = teacherInput.value.trim()
+          if (!teacherValue || ['未知', '老师未知', '不知道', '不清楚', '不记得'].includes(teacherValue.replace(/\s/g, ''))) {
+            showToast('请填写授课老师姓名')
+            teacherInput.setAttribute('aria-invalid', 'true')
+            teacherInput.focus()
+            return
+          }
+          teacherInput.removeAttribute('aria-invalid')
+          const teacher = teacherValue
+          const id = `pending-course-${Date.now()}`
+          const course = {
+            id,
+            course: courseName,
+            code,
+            displayTeacher: teacher,
+            category,
+            categoryLabel: category === 'professional' ? '专业课' : '通识 / 公共课',
+            credits: creditsValue ? `${creditsValue.replace(/\s*学分$/, '')} 学分` : '学分待补',
+            commentCount: 0,
+            rating: null,
+            ratingCount: 0,
+            exam: '暂未补充',
+            grade: '暂未补充',
+            attendance: '暂未补充',
+            tags: [],
+            summary: '课程刚刚申请添加，公开评价达到 5 条后将生成 AI 摘要。',
+            teachers: [{ name: teacher, rating: null, ratingCount: 0 }],
+            reviews: [],
+            recaps: [],
+            pending: true,
+          }
+          courseReviewData.unshift(course)
+          reviewState.courseId = id
+          reviewState.teacherFilter = teacher
+          showToast('新课程申请已提交，正在进入评价')
+          dismissTransientOverlay('create-sheet', { afterClose: () => navigate('review-compose', { reviewCourse: id }) })
         }
 
         function courseReviewRowMarkup(course) {
           const saved = reviewState.savedIds.has(course.id)
           const presentation = ratingPresentation(course)
           const quote = course.reviews.find((review) => !review.local)?.content || '还没有可展示的公开评价。'
-          const gapLabel = reviewGapLabel(course)
+          const teacherHint = teacherHintForCourse(course)
+          const meta = [course.code, course.credits, course.categoryLabel].filter(Boolean).join(' · ')
           return `<article class="course-review-row">
-            <button class="course-row-open pressable" type="button" data-open-review-course="${escapeHTML(course.id)}">
+            <button class="course-row-open pressable" type="button" data-open-review-course="${escapeHTML(course.id)}" data-review-teacher-hint="${escapeHTML(teacherHint)}">
               <span class="course-name-row">
-                <span class="course-name-wrap"><strong>${escapeHTML(course.course)}</strong><small>${escapeHTML(course.displayTeacher)} · ${escapeHTML(course.credits)} · ${escapeHTML(course.categoryLabel)}</small></span>
-                <span class="course-score ${presentation.kind}"><strong>${presentation.value}</strong><small>${presentation.detail}</small></span>
+                <span class="course-name-wrap"><strong>${escapeHTML(course.course)}</strong><small>${escapeHTML(meta)}</small></span>
+                <span class="course-score ${presentation.kind}"><strong>${presentation.value}</strong><small>${course.commentCount} 条评价</small></span>
               </span>
-              <span class="course-intel">${reviewTagMarkup(course.tags)}</span>
+              <span class="course-teacher-line">授课老师：${escapeHTML(teacherSummary(course))}</span>
               <span class="course-quote">“${escapeHTML(quote)}”</span>
-              <span class="course-row-foot"><span class="rating-source">${presentation.source}</span><span>${course.commentCount} 条评价 · 学院与学分由暨了么整理</span></span>
             </button>
             <button class="shortlist-toggle pressable" type="button" data-shortlist-course="${escapeHTML(course.id)}" aria-label="${saved ? '移出备选' : '加入备选'}：${escapeHTML(course.course)}" aria-pressed="${saved}"><svg width="19" height="19" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><use href="#i-bookmark"></use></svg></button>
-            ${gapLabel ? `<button class="course-gap-prompt pressable" type="button" data-contribute-review-course="${escapeHTML(course.id)}"><span>${escapeHTML(gapLabel)}</span><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-chevron"></use></svg></button>` : ''}
           </article>`
-        }
-
-        const reviewDirectoryLevels = [
-          { key: 'school', label: '学院' },
-          { key: 'major', label: '专业' },
-          { key: 'course', label: '课程' },
-          { key: 'teacher', label: '老师' },
-        ]
-
-        function uniqueReviewDirectoryValues(values) {
-          return [...new Set(values.filter(Boolean))]
-        }
-
-        function reviewDirectoryValues(levelKey) {
-          const directory = reviewState.directory
-          if (levelKey === 'school') return uniqueReviewDirectoryValues(courseReviewData.map((course) => course.school))
-          const schoolCourses = courseReviewData.filter((course) => course.school === directory.school)
-          if (levelKey === 'major') return uniqueReviewDirectoryValues(schoolCourses.map((course) => course.major || '专业信息待补'))
-          const majorCourses = schoolCourses.filter((course) => (course.major || '专业信息待补') === directory.major)
-          if (levelKey === 'course') return uniqueReviewDirectoryValues(majorCourses.map((course) => course.course))
-          const selectedCourse = majorCourses.find((course) => course.course === directory.course)
-          return uniqueReviewDirectoryValues((selectedCourse?.teachers || []).map((teacher) => teacher.name || selectedCourse.displayTeacher))
-        }
-
-        function normalizeReviewDirectory(startIndex = 0) {
-          const directory = reviewState.directory
-          for (let index = startIndex; index < reviewDirectoryLevels.length; index += 1) {
-            const key = reviewDirectoryLevels[index].key
-            const values = reviewDirectoryValues(key)
-            if (!values.includes(directory[key])) directory[key] = values[0] || ''
-          }
-        }
-
-        function selectedReviewDirectoryCourse() {
-          const directory = reviewState.directory
-          return courseReviewData.find((course) => course.school === directory.school
-            && (course.major || '专业信息待补') === directory.major
-            && course.course === directory.course)
-        }
-
-        function reviewCourseForSelectedTeacher(course) {
-          if (!course) return null
-          const selectedTeacher = course.teachers.find((teacher) => teacher.name === reviewState.directory.teacher) || course.teachers[0]
-          if (!selectedTeacher) return course
-          const teacherReviews = course.reviews.filter((review) => !review.teacher || review.teacher === selectedTeacher.name)
-          return {
-            ...course,
-            displayTeacher: selectedTeacher.name,
-            rating: selectedTeacher.rating,
-            ratingCount: selectedTeacher.ratingCount,
-            commentCount: selectedTeacher.ratingCount || teacherReviews.length || course.commentCount,
-            exam: selectedTeacher.exam || course.exam,
-            grade: selectedTeacher.grade || course.grade,
-            attendance: selectedTeacher.attendance || course.attendance,
-            groupWork: selectedTeacher.groupWork || course.groupWork,
-            teachers: [selectedTeacher],
-            reviews: teacherReviews.length ? teacherReviews : course.reviews,
-          }
-        }
-
-        function renderReviewDirectory() {
-          normalizeReviewDirectory()
-          const directory = reviewState.directory
-          const path = document.querySelector('#review-directory-path')
-          const popover = document.querySelector('#review-directory-popover')
-          const hint = document.querySelector('#review-directory-hint')
-          hint.textContent = reviewState.search ? `找到 ${filteredReviewCourses().length} 门匹配课程` : '点击任一级修改'
-          path.innerHTML = reviewDirectoryLevels.map((level, index) => `${index ? '<span class="review-directory-separator" aria-hidden="true">›</span>' : ''}<button class="review-directory-node pressable" type="button" data-review-directory-level="${level.key}" aria-haspopup="listbox" aria-expanded="${directory.openLevel === level.key}">${escapeHTML(directory[level.key] || `选择${level.label}`)}</button>`).join('')
-          const activeLevel = reviewDirectoryLevels.find((level) => level.key === directory.openLevel)
-          if (!activeLevel) {
-            popover.hidden = true
-            popover.innerHTML = ''
-            return
-          }
-          const values = reviewDirectoryValues(activeLevel.key)
-          popover.setAttribute('aria-label', `选择${activeLevel.label}`)
-          popover.innerHTML = values.map((value) => `<button class="review-directory-option pressable" type="button" role="option" data-review-directory-option="${activeLevel.key}" data-review-directory-value="${escapeHTML(value)}" aria-selected="${directory[activeLevel.key] === value}"><span>${escapeHTML(value)}</span><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><use href="#${directory[activeLevel.key] === value ? 'i-check' : 'i-chevron'}"></use></svg></button>`).join('')
-          popover.hidden = false
-        }
-
-        function toggleReviewDirectory(levelKey) {
-          const directory = reviewState.directory
-          directory.openLevel = directory.openLevel === levelKey ? '' : levelKey
-          renderReviewDirectory()
-          haptic()
-        }
-
-        function selectReviewDirectory(levelKey, value) {
-          const levelIndex = reviewDirectoryLevels.findIndex((level) => level.key === levelKey)
-          if (levelIndex < 0) return
-          reviewState.directory[levelKey] = value
-          normalizeReviewDirectory(levelIndex + 1)
-          reviewState.directory.openLevel = ''
-          reviewState.search = ''
-          const input = document.querySelector('#review-search-input')
-          if (input) input.value = ''
-          renderReviewCourses()
-          haptic(10)
         }
 
         function filteredReviewCourses() {
           const normalized = reviewState.search.trim().toLowerCase()
-          if (!normalized) {
-            const selectedCourse = reviewCourseForSelectedTeacher(selectedReviewDirectoryCourse())
-            return selectedCourse ? [selectedCourse] : []
-          }
-          return courseReviewData.filter((course) => {
-            const haystack = [course.course, course.displayTeacher, course.school, course.major, course.categoryLabel, course.exam, course.grade, course.attendance, ...course.teachers.map((teacher) => teacher.name), ...course.tags].join(' ').toLowerCase()
+          const courses = courseReviewData.filter((course) => {
+            if (reviewState.courseType !== 'all' && course.category !== reviewState.courseType) return false
+            if (!normalized) return true
+            const haystack = [course.course, course.code, course.categoryLabel, course.displayTeacher, ...teacherNames(course)].join(' ').toLowerCase()
             return haystack.includes(normalized)
-          }).sort((a, b) => b.commentCount - a.commentCount || b.ratingCount - a.ratingCount || a.course.localeCompare(b.course, 'zh'))
+          })
+          return courses.sort((a, b) => reviewState.courseSort === 'rating'
+            ? Number(b.rating || 0) - Number(a.rating || 0) || b.commentCount - a.commentCount
+            : b.commentCount - a.commentCount || Number(b.rating || 0) - Number(a.rating || 0))
         }
 
         function updateShortlistCount() {
@@ -13418,20 +13724,17 @@
           const hero = document.querySelector('.review-shortlist-hero')
           const trigger = document.querySelector('#review-shortlist-trigger')
           const body = document.querySelector('#review-shortlist-body')
-          const arrangeButton = document.querySelector('#review-shortlist-arrange')
           document.querySelector('#shortlist-count').textContent = count
           document.querySelectorAll('[data-shortlist-count]').forEach((item) => { item.textContent = count })
           document.querySelector('#profile-shortlist-count').textContent = `${count} 门`
-          document.querySelector('#review-shortlist-summary').textContent = savedCourses.length ? `已选 ${count} 门 · 展开比较与排课` : '还没有备选 · 浏览课程时点书签加入'
+          document.querySelector('#review-shortlist-summary').textContent = savedCourses.length ? `已加入 ${count} 门 · 点开集中查看` : '还没有备选 · 浏览课程时点书签加入'
           document.querySelector('#review-shortlist-empty-title').textContent = reviewState.savedIds.size ? `已加入 ${count} 门备选课程` : '还没有备选课程'
-          document.querySelector('#review-shortlist-empty-copy').textContent = reviewState.savedIds.size ? '继续浏览并补充备选，选课前可以回到这里集中比较。' : '先从下面挑一门课。加入后可以在这里比较老师、考核和时间冲突。'
+          document.querySelector('#review-shortlist-empty-copy').textContent = reviewState.savedIds.size ? '继续浏览并补充备选，选课前可以回到这里集中查看。' : '先从下面挑一门课，之后可以在这里集中查看。'
           empty.hidden = savedCourses.length > 0
           list.hidden = savedCourses.length === 0
           hero.dataset.open = String(reviewState.shortlistOpen)
           trigger.setAttribute('aria-expanded', String(reviewState.shortlistOpen))
           body.hidden = !reviewState.shortlistOpen
-          arrangeButton.disabled = savedCourses.length < 1
-          arrangeButton.dataset.toast = savedCourses.length < 1 ? '先加入一门备选课程，再开始整理课表' : `开始整理 ${count} 门备选课程的时间与冲突`
           list.innerHTML = savedCourses.map((course) => {
             const presentation = ratingPresentation(course)
             return `<button class="review-shortlist-card pressable" type="button" data-open-review-course="${escapeHTML(course.id)}"><strong>${escapeHTML(course.course)}</strong><small>${escapeHTML(course.displayTeacher)} · ${escapeHTML(course.credits)}</small><small>${escapeHTML(presentation.value)} · ${course.commentCount} 条评价</small></button>`
@@ -13445,14 +13748,15 @@
           list.innerHTML = courses.map(courseReviewRowMarkup).join('')
           list.hidden = courses.length === 0
           empty.hidden = courses.length !== 0
-          renderReviewDirectory()
           updateShortlistCount()
         }
 
         function resetReviewBrowse() {
           reviewState.search = ''
+          reviewState.courseType = 'all'
           const input = document.querySelector('#review-search-input')
           input.value = ''
+          document.querySelectorAll('[data-review-type]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.reviewType === 'all')))
           renderReviewCourses()
         }
 
@@ -13474,45 +13778,16 @@
           iconFill(button)
         }
 
-        function reviewDetailFilterDefinitions(course) {
-          const primaryTeacher = reviewPrimaryTeacher(course)
-          const primaryReviews = course.reviews.filter((review) => !primaryTeacher?.name || !review.teacher || review.teacher === primaryTeacher.name)
-          const countMatching = (predicate) => primaryReviews.filter(predicate).length
-          const counts = course.teachers.length === 1 && course.filterCounts ? course.filterCounts : {
-            all: primaryTeacher?.ratingCount || course.commentCount || primaryReviews.length,
-            'grade-high': countMatching((review) => review.grade === '给分高'),
-            'grade-mid': countMatching((review) => review.grade === '给分中等' || review.grade === '中等'),
-            'grade-low': countMatching((review) => review.grade === '给分低'),
-            'attendance-free': countMatching((review) => /不管|不签到/.test(review.attendance || '')),
-            group: countMatching((review) => review.groupWork === '有'),
-          }
-          const definitions = [
-            { key: 'all', label: '全部', count: counts.all },
-            { key: 'grade-high', label: '给分高', count: counts['grade-high'] },
-            { key: 'grade-mid', label: '给分中等', count: counts['grade-mid'] },
-            { key: 'grade-low', label: '给分较低', count: counts['grade-low'] },
-            { key: 'attendance-free', label: '签到不管', count: counts['attendance-free'] },
-            { key: 'group', label: '有小组作业', count: counts.group },
-          ]
-          if (course.recaps.length) definitions.push({ key: 'recap', label: '考后回忆', count: course.recaps.length })
-          return definitions
+        function teacherFilteredReviews(course) {
+          if (reviewState.teacherFilter === 'all') return course.reviews
+          if (reviewState.teacherFilter === 'unknown') return course.reviews.filter((review) => !review.teacher || review.teacher === '未知')
+          return course.reviews.filter((review) => review.teacher === reviewState.teacherFilter)
         }
 
-        function reviewMatchesDetailFilter(review) {
-          if (reviewState.detailTab === 'grade-high') return review.grade === '给分高'
-          if (reviewState.detailTab === 'grade-mid') return review.grade === '给分中等' || review.grade === '中等'
-          if (reviewState.detailTab === 'grade-low') return review.grade === '给分低'
-          if (reviewState.detailTab === 'attendance-free') return /不管|不签到/.test(review.attendance || '')
-          if (reviewState.detailTab === 'group') return review.groupWork === '有'
-          return true
-        }
-
-        function reviewPrimaryTeacher(course) {
-          const selectedCourse = selectedReviewDirectoryCourse()
-          if (selectedCourse?.id === course.id) {
-            return course.teachers.find((teacher) => teacher.name === reviewState.directory.teacher) || course.teachers[0]
-          }
-          return course.teachers[0]
+        function reviewSourceCount(course) {
+          if (reviewState.teacherFilter === 'all') return Number(course.commentCount || course.reviews.length)
+          if (reviewState.teacherFilter === 'unknown') return teacherFilteredReviews(course).length
+          return Number(course.teachers.find((teacher) => teacher.name === reviewState.teacherFilter)?.ratingCount || teacherFilteredReviews(course).length)
         }
 
         function reviewItemMarkup(review) {
@@ -13523,16 +13798,39 @@
             <span class="avatar small">${escapeHTML(avatar)}</span>
             <div class="review-item-main">
               <header class="review-item-head"><span class="review-author"><strong>${escapeHTML(review.author)}</strong><small>${escapeHTML(review.time)}</small></span><span class="review-stars" aria-label="${Number(review.rating) || 0} 星">${ratingStars(review.rating)}</span></header>
+              <div class="review-item-meta">授课老师：${escapeHTML(review.teacher || '未知')}</div>
               <p>${escapeHTML(review.content)}</p>
-              <footer class="review-item-foot"><span class="review-item-actions"><button class="review-like pressable" type="button" data-review-like="${escapeHTML(review.id)}" data-review-likes="${likes}" aria-pressed="false"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-thumb"></use></svg><span>支持${likes ? ` ${likes}` : ''}</span></button><button class="review-comment pressable" type="button" data-toast="评价回复功能已打开"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-reply"></use></svg><span>评论${comments ? ` ${comments}` : ''}</span></button></span><button class="review-more pressable" type="button" aria-label="评价更多操作" data-toast="可以举报评价或反馈课程信息"><svg width="18" height="18" fill="currentColor"><use href="#i-more"></use></svg></button></footer>
+              <footer class="review-item-foot"><span class="review-item-actions"><button class="review-like pressable" type="button" data-review-like="${escapeHTML(review.id)}" data-review-likes="${likes}" aria-pressed="false"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-thumb"></use></svg><span>支持${likes ? ` ${likes}` : ''}</span></button><button class="review-comment pressable" type="button" data-toast="评价回复功能已打开"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-reply"></use></svg><span>评论${comments ? ` ${comments}` : ''}</span></button></span>${review.local ? `<span class="review-owner-actions"><button class="pressable" type="button" data-review-edit="${escapeHTML(review.id)}">修改</button><button class="pressable" type="button" data-review-delete="${escapeHTML(review.id)}">删除</button></span>` : '<button class="review-more pressable" type="button" aria-label="评价更多操作" data-toast="可以举报评价或反馈课程信息"><svg width="18" height="18" fill="currentColor"><use href="#i-more"></use></svg></button>'}</footer>
             </div>
           </article>`
         }
 
+        function mostCommonReviewValue(reviews, getter, fallback = '') {
+          const counts = new Map()
+          reviews.map(getter).filter((value) => value && !/待补|未知/.test(value)).forEach((value) => counts.set(value, (counts.get(value) || 0) + 1))
+          return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || fallback
+        }
+
+        function structuredSummaryText(course, reviews) {
+          const grade = mostCommonReviewValue(reviews, (review) => review.grade, course.grade)
+          const attendance = mostCommonReviewValue(reviews, (review) => review.attendance, course.attendance)
+          const workload = mostCommonReviewValue(reviews, (review) => review.workload, course.workload || (course.groupWork === '有' ? '课业量较高' : ''))
+          const assessment = mostCommonReviewValue(reviews, (review) => review.assessmentModes?.[0] || review.exam, course.exam)
+          const parts = [grade, attendance, workload, assessment].filter((value) => value && !/待补|未知/.test(value))
+          return parts.length ? parts.join(' · ') : '结构化信息还不够，欢迎评价时选填补充。'
+        }
+
+        function detailSummaryText(course, reviews, sourceCount) {
+          if (sourceCount < 5) return '当前筛选下的评价样本不足，暂不生成 AI 摘要。可以先阅读下方原评价。'
+          if (reviewState.teacherFilter === 'all') return course.summary
+          const teacher = course.teachers.find((item) => item.name === reviewState.teacherFilter)
+          const structured = structuredSummaryText(course, reviews)
+          return teacher ? `${teacher.name}老师相关评价的主要信息为：${structured}。具体体验请继续核对下方原评价。` : `当前老师相关评价主要提到：${structured}。具体体验请继续核对下方原评价。`
+        }
+
         function renderReviewDetail() {
           const course = findReviewCourse()
-          const primaryTeacher = reviewPrimaryTeacher(course)
-          let reviews = course.reviews.filter((review) => (!primaryTeacher?.name || !review.teacher || review.teacher === primaryTeacher.name) && reviewMatchesDetailFilter(review))
+          let reviews = teacherFilteredReviews(course)
           reviews = [...reviews].sort((a, b) => reviewState.detailSort === 'helpful' ? Number(b.likes || 0) - Number(a.likes || 0) : String(b.time).localeCompare(String(a.time), 'zh'))
           const list = document.querySelector('#review-detail-list')
           const recapPanel = document.querySelector('#review-recap-panel')
@@ -13543,38 +13841,43 @@
             list.innerHTML = reviews.length ? reviews.map(reviewItemMarkup).join('') : '<div class="empty-state"><span class="round-symbol">评</span><h2>这个分类还没有评价</h2><p>切换到“全部评价”，或写下你自己的真实体验。</p><div class="empty-actions"><button class="filled-button pressable" type="button" data-open-review-compose>写评价</button></div></div>'
           }
           document.querySelector('#review-recap-list').innerHTML = course.recaps.length ? course.recaps.map((recap) => `<article class="recap-row"><strong>${escapeHTML(recap.author)}</strong><p>${escapeHTML(recap.content)}</p><small>${escapeHTML(recap.time)} · 来自公开评价整理</small></article>`).join('') : '<div class="empty-state"><span class="round-symbol">考</span><h2>还没有考后回忆</h2><p>可以补充考核形式和复习重点，不上传原题内容。</p></div>'
-          const localCount = course.reviews.filter((review) => review.local && (!primaryTeacher?.name || !review.teacher || review.teacher === primaryTeacher.name)).length
-          document.querySelector('#review-detail-comment-count').textContent = `${(primaryTeacher?.ratingCount || course.commentCount) + localCount} 条公开评价`
+          document.querySelector('#review-detail-comment-count').textContent = `${course.commentCount} 条公开评价`
           document.querySelectorAll('[data-review-detail-tab]').forEach((button) => button.setAttribute('aria-selected', String(button.dataset.reviewDetailTab === reviewState.detailTab)))
           const sortButton = document.querySelector('#review-detail-sort')
           sortButton.querySelector('span').textContent = reviewState.detailSort === 'latest' ? '最新发布' : '最有帮助'
           sortButton.setAttribute('aria-label', `评价排序，当前${sortButton.querySelector('span').textContent}`)
         }
 
-        function updateReviewDetail(courseId = reviewState.courseId) {
+        function updateReviewDetail(courseId = reviewState.courseId, teacherHint = '') {
           const course = findReviewCourse(courseId)
           reviewState.courseId = course.id
+          reviewState.teacherFilter = teacherHint === 'unknown' || teacherNames(course).includes(teacherHint) ? teacherHint : 'all'
           reviewState.detailTab = 'all'
           reviewState.detailSort = 'latest'
           document.querySelector('#review-detail-course').textContent = course.course
-          const primaryTeacher = reviewPrimaryTeacher(course) || { name: course.displayTeacher || '老师信息待补' }
-          document.querySelector('#review-detail-teachers').textContent = `${primaryTeacher.name} · ${course.credits} · ${course.school}`
+          document.querySelector('#review-detail-teachers').textContent = [course.code, course.credits, course.categoryLabel].filter(Boolean).join(' · ')
           const score = document.querySelector('#review-detail-score')
-          const presentation = ratingPresentation(primaryTeacher.ratingCount ? primaryTeacher : course)
+          const presentation = ratingPresentation(course)
           score.classList.remove('real', 'ai', 'insufficient')
           score.classList.add(presentation.kind)
           score.querySelector('strong').textContent = presentation.value
           document.querySelector('#review-detail-score-count').textContent = presentation.detail
           document.querySelector('#review-hero-stars').textContent = presentation.kind === 'insufficient' ? '☆☆☆☆☆' : ratingStars(Number(presentation.value))
-          document.querySelector('#review-detail-summary').textContent = course.summary
-          document.querySelector('#review-summary-source').textContent = `AI 归纳 · 基于 ${primaryTeacher.ratingCount || course.commentCount} 条公开评价`
-          document.querySelector('#review-detail-filters').innerHTML = reviewDetailFilterDefinitions(course).map((filter) => `<button class="pressable" type="button" data-review-detail-tab="${filter.key}" aria-selected="${filter.key === 'all'}"><span>${escapeHTML(filter.label)}</span><small>${filter.count}</small></button>`).join('')
+          const teacherOptions = [{ value: 'all', label: '全部老师' }, ...teacherNames(course).map((name) => ({ value: name, label: name })), { value: 'unknown', label: '老师未知' }]
+          document.querySelector('#review-teacher-filter').innerHTML = teacherOptions.map((option) => `<button class="pressable" type="button" data-review-teacher-filter="${escapeHTML(option.value)}" aria-pressed="${option.value === reviewState.teacherFilter}">${escapeHTML(option.label)}</button>`).join('')
+          const reviews = teacherFilteredReviews(course)
+          const sourceCount = reviewSourceCount(course)
+          document.querySelector('#review-detail-summary').textContent = detailSummaryText(course, reviews, sourceCount)
+          document.querySelector('#review-summary-source').textContent = sourceCount >= 5 ? `AI 归纳 · 基于 ${sourceCount} 条公开评价` : `样本不足 · 当前 ${sourceCount} 条`
+          const detailFilters = [{ key: 'all', label: '全部评价', count: sourceCount }]
+          if (course.recaps.length) detailFilters.push({ key: 'recap', label: '考后回忆', count: course.recaps.length })
+          document.querySelector('#review-detail-filters').innerHTML = detailFilters.map((filter) => `<button class="pressable" type="button" data-review-detail-tab="${filter.key}" aria-selected="${filter.key === reviewState.detailTab}"><span>${escapeHTML(filter.label)}</span><small>${filter.count}</small></button>`).join('')
           syncReviewDetailShortlist()
           renderReviewDetail()
         }
 
-        function openReviewDetailModal(courseId, { updateHistory = true, hapticFeedback = true } = {}) {
-          updateReviewDetail(courseId)
+        function openReviewDetailModal(courseId, { updateHistory = true, hapticFeedback = true, teacherHint = '' } = {}) {
+          updateReviewDetail(courseId, teacherHint)
           reviewDetailDismissPending = false
           window.clearTimeout(reviewDetailCloseTimer)
           reviewDetailTrigger = interactionTrigger || (document.activeElement instanceof HTMLElement ? document.activeElement : null)
@@ -13628,24 +13931,51 @@
 
         function resetReviewDraft() {
           reviewDraft.rating = 0
+          reviewDraft.teacher = ''
+          reviewDraft.teacherIsNew = false
+          reviewDraft.editingId = ''
           const reviewInput = document.querySelector('#review-text-input')
           reviewInput.value = ''
-          document.querySelector('#review-avoid-input').value = ''
-          document.querySelector('#review-fit-input').value = ''
-          document.querySelector('#review-study-input').value = ''
-          document.querySelector('.review-optional').open = false
           reviewInput.removeAttribute('aria-invalid')
           document.querySelector('#review-form-error').hidden = true
+          document.querySelector('#review-text-count').textContent = '0 / 500'
           document.querySelector('#review-rating-label').textContent = '尚未评分'
           document.querySelectorAll('[data-review-rating]').forEach((button) => button.setAttribute('aria-pressed', 'false'))
+          document.querySelector('#review-new-teacher-panel').hidden = true
+          document.querySelector('#review-new-teacher-input').value = ''
+          document.querySelector('#review-new-teacher-input').removeAttribute('aria-invalid')
         }
 
-        function updateReviewCompose() {
+        function renderReviewFormTeachers(course) {
+          const knownTeachers = teacherNames(course)
+          const teacherOptions = [...knownTeachers]
+          if (reviewDraft.teacher && !teacherOptions.includes(reviewDraft.teacher)) teacherOptions.push(reviewDraft.teacher)
+          document.querySelector('#review-form-teachers').innerHTML = teacherOptions.length
+            ? teacherOptions.map((teacher) => `<button class="pressable" type="button" data-review-teacher-choice="${escapeHTML(teacher)}" aria-pressed="${teacher === reviewDraft.teacher}">${escapeHTML(teacher)}</button>`).join('')
+            : '<span class="profile-list-note">暂无已收录老师，请在下方添加。</span>'
+        }
+
+        function updateReviewCompose(editingId = '') {
           const course = findReviewCourse()
           resetReviewDraft()
-          reviewDraft.teacher = course.teachers[0]?.name || ''
+          const editingReview = editingId ? course.reviews.find((review) => review.id === editingId && review.local) : null
+          reviewDraft.editingId = editingReview?.id || ''
+          reviewDraft.teacher = editingReview?.teacher || (teacherNames(course).includes(reviewState.teacherFilter) ? reviewState.teacherFilter : '')
+          reviewDraft.teacherIsNew = Boolean(reviewDraft.teacher && !teacherNames(course).includes(reviewDraft.teacher))
+          reviewDraft.rating = Number(editingReview?.rating || 0)
           document.querySelector('#review-form-course-small').textContent = course.course
-          document.querySelector('#review-form-course').textContent = `评价 ${course.course}`
+          document.querySelector('#review-form-title').textContent = editingReview ? '修改评价' : '写评价'
+          document.querySelector('#review-form-course').textContent = `${editingReview ? '修改' : '评价'} ${course.course}`
+          document.querySelector('#review-form-course-meta').textContent = [course.code, course.credits, course.categoryLabel].filter(Boolean).join(' · ')
+          document.querySelector('#review-submit-button').textContent = editingReview ? '保存' : '发布'
+          renderReviewFormTeachers(course)
+          if (editingReview) {
+            document.querySelectorAll('[data-review-rating]').forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.reviewRating) <= reviewDraft.rating)))
+            document.querySelector('#review-rating-label').textContent = ['尚未评分', '很不推荐', '不太推荐', '中等', '比较推荐', '非常推荐'][reviewDraft.rating]
+            const reviewInput = document.querySelector('#review-text-input')
+            reviewInput.value = editingReview.content || ''
+            document.querySelector('#review-text-count').textContent = `${reviewInput.value.length} / 500`
+          }
         }
 
         function setReviewRating(rating) {
@@ -13658,21 +13988,21 @@
 
         function submitReviewDraft() {
           const content = document.querySelector('#review-text-input').value.trim()
-          const optionalParts = [
-            ['避雷点', document.querySelector('#review-avoid-input').value.trim()],
-            ['适合谁', document.querySelector('#review-fit-input').value.trim()],
-            ['备考建议', document.querySelector('#review-study-input').value.trim()],
-          ].filter(([, value]) => value).map(([label, value]) => `${label}：${value}`)
-          const fullContent = [content, ...optionalParts].filter(Boolean).join('\n')
           const error = document.querySelector('#review-form-error')
+          if (!reviewDraft.teacher) {
+            error.textContent = '请先选择授课老师；找不到时可以添加新老师。'
+            error.hidden = false
+            document.querySelector('[data-open-new-teacher]').focus()
+            return
+          }
           if (!reviewDraft.rating) {
             error.textContent = '请先完成总体评分。'
             error.hidden = false
             document.querySelector('[data-review-rating="1"]').focus()
             return
           }
-          if (!content) {
-            error.textContent = '请写下真实的课程评价。'
+          if (content.length < 10) {
+            error.textContent = '请至少写 10 个字，让这条评价对下一位同学更有帮助。'
             error.hidden = false
             const reviewInput = document.querySelector('#review-text-input')
             reviewInput.setAttribute('aria-invalid', 'true')
@@ -13683,15 +14013,35 @@
           const button = document.querySelector('#review-submit-button')
           const run = ++reviewState.submitRun
           button.disabled = true
-          button.textContent = '发布中…'
+          button.textContent = reviewDraft.editingId ? '保存中…' : '发布中…'
           window.setTimeout(() => {
             if (run !== reviewState.submitRun) return
             const course = findReviewCourse()
-            course.reviews.unshift({ id: `local-${run}`, author: '我', teacher: reviewDraft.teacher, time: '刚刚', rating: reviewDraft.rating, content: fullContent, tags: [], likes: 0, kinds: [reviewDraft.rating <= 2 ? 'warn' : ''].filter(Boolean), local: true })
+            if (reviewDraft.teacherIsNew && !teacherNames(course).includes(reviewDraft.teacher)) {
+              course.teachers.push({ name: reviewDraft.teacher, rating: null, ratingCount: 0 })
+            }
+            const reviewPayload = { author: '我', teacher: reviewDraft.teacher, rating: reviewDraft.rating, content, tags: [], kinds: [reviewDraft.rating <= 2 ? 'warn' : ''].filter(Boolean), local: true }
+            if (reviewDraft.editingId) {
+              const editingReview = course.reviews.find((review) => review.id === reviewDraft.editingId && review.local)
+              if (editingReview) Object.assign(editingReview, reviewPayload, { time: '刚刚 · 已编辑' })
+              const userReview = userState.userReviews.find((review) => review.reviewId === reviewDraft.editingId)
+              if (userReview) Object.assign(userReview, { title: `${course.course} · ${reviewDraft.teacher}`, meta: `${content.slice(0, 34)}${content.length > 34 ? '…' : ''}`, rating: reviewDraft.rating, time: '刚刚 · 已编辑' })
+              button.disabled = false
+              button.textContent = '保存'
+              renderReviewCourses()
+              renderReviewDetail()
+              if (stack[stack.length - 1] === 'review-compose') goBack()
+              showToast('评价已修改')
+              haptic([10, 24, 10])
+              return
+            }
+            const reviewId = `local-${run}`
+            course.reviews.unshift({ id: reviewId, time: '刚刚', likes: 0, comments: 0, ...reviewPayload })
             course.commentCount += 1
             userState.userReviews.unshift({
+              reviewId,
               courseId: course.id,
-              title: `${course.course} · ${reviewDraft.teacher || course.displayTeacher}`,
+              title: `${course.course} · ${reviewDraft.teacher}`,
               meta: `${content.slice(0, 34)}${content.length > 34 ? '…' : ''}`,
               rating: reviewDraft.rating,
               time: '刚刚',
@@ -13705,6 +14055,69 @@
             showContributionFeedback({ symbol: '评', title: `已加入《${course.course}》真实评价`, body: '下一位选课的同学会看到这条经验', meta: '+12 积分 · 可在“我的评论”查看', scene: 'review' })
             haptic([10, 30, 12])
           }, 560)
+        }
+
+        function openNewTeacherEditor() {
+          const panel = document.querySelector('#review-new-teacher-panel')
+          const input = document.querySelector('#review-new-teacher-input')
+          panel.hidden = false
+          input.value = ''
+          input.removeAttribute('aria-invalid')
+          input.focus()
+          haptic()
+        }
+
+        function confirmNewReviewTeacher() {
+          const course = findReviewCourse()
+          const input = document.querySelector('#review-new-teacher-input')
+          const value = input.value.trim()
+          if (!value) {
+            input.setAttribute('aria-invalid', 'true')
+            showToast('请填写授课老师姓名')
+            input.focus()
+            return
+          }
+          const knownTeacher = teacherNames(course).find((name) => name.toLowerCase() === value.toLowerCase())
+          reviewDraft.teacher = knownTeacher || value
+          reviewDraft.teacherIsNew = !knownTeacher
+          input.removeAttribute('aria-invalid')
+          document.querySelector('#review-new-teacher-panel').hidden = true
+          renderReviewFormTeachers(course)
+          document.querySelector('#review-form-error').hidden = true
+          showToast(knownTeacher ? `已选择：${knownTeacher}` : `已添加新老师：${value}`)
+          haptic(12)
+        }
+
+        function editOwnReview(reviewId) {
+          const course = findReviewCourse()
+          const review = course.reviews.find((item) => item.id === reviewId && item.local)
+          if (!review) return
+          closeReviewDetailModal({ immediate: true, restoreFocus: false })
+          navigate('review-compose', { reviewCourse: course.id, editReviewId: reviewId })
+        }
+
+        function deleteOwnReview(reviewId, button) {
+          const course = findReviewCourse()
+          const reviewIndex = course.reviews.findIndex((review) => review.id === reviewId && review.local)
+          if (reviewIndex < 0) return
+          if (button.dataset.confirming !== 'true') {
+            button.dataset.confirming = 'true'
+            button.textContent = '确认删除'
+            showToast('再次点击“确认删除”即可删除这条评价')
+            window.setTimeout(() => {
+              if (!button.isConnected || button.dataset.confirming !== 'true') return
+              button.dataset.confirming = 'false'
+              button.textContent = '删除'
+            }, 8000)
+            return
+          }
+          course.reviews.splice(reviewIndex, 1)
+          course.commentCount = Math.max(0, Number(course.commentCount || 0) - 1)
+          userState.userReviews = userState.userReviews.filter((review) => review.reviewId !== reviewId)
+          renderReviewCourses()
+          updateReviewDetail(course.id, reviewState.teacherFilter === 'all' ? '' : reviewState.teacherFilter)
+          showToast('评价已删除')
+          haptic([12, 24, 12])
         }
 
         function resetAiFlow() {
@@ -14811,7 +15224,7 @@
           if (name === 'exam-course') updateExamCourse(options.course)
           if (name === 'exam-saved') updateExamSaved(options.mode || options.savedMode)
           if (name === 'material-detail') updateMaterialDetail(options.materialId)
-          if (name === 'review-compose') updateReviewCompose()
+          if (name === 'review-compose') updateReviewCompose(options.editReviewId || '')
           if (name === 'ai-pick') resetAiFlow()
           if (name === 'market') renderMarket()
           if (name === 'market-detail') renderMarketDetail(options.marketItem)
@@ -15229,7 +15642,15 @@
           reviewPicker.hidden = !config.review
           const pickerSearch = document.querySelector('#review-picker-search')
           pickerSearch.value = ''
-          if (config.review) renderReviewCoursePicker()
+          if (config.review) {
+            document.querySelector('#course-request-panel').hidden = true
+            document.querySelectorAll('#course-request-panel input').forEach((input) => {
+              input.value = ''
+              input.removeAttribute('aria-invalid')
+            })
+            document.querySelector('#course-request-type').value = ''
+            renderReviewCoursePicker()
+          }
           document.querySelector('#anonymous-publish-row').hidden = !config.anonymous
           document.querySelector('#anonymous-toggle').setAttribute('aria-pressed', String(Boolean(settingsState.anonymousDefault)))
           document.querySelector('#relation-fields').hidden = !config.relation
@@ -15311,10 +15732,6 @@
         document.addEventListener('click', (event) => {
           if (!event.target.closest('.notification-anchor')) closeFeedNotificationPopover()
           if (!event.target.closest('.profile-campus-anchor')) closeProfileCampusPopover()
-          if (!event.target.closest('.review-directory') && reviewState.directory.openLevel) {
-            reviewState.directory.openLevel = ''
-            renderReviewDirectory()
-          }
           const target = event.target.closest('button')
           if (!target) return
           interactionTrigger = target
@@ -15341,12 +15758,11 @@
             navigate('notifications')
             return
           }
-          if (target.dataset.reviewDirectoryLevel) {
-            toggleReviewDirectory(target.dataset.reviewDirectoryLevel)
-            return
-          }
-          if (target.dataset.reviewDirectoryOption) {
-            selectReviewDirectory(target.dataset.reviewDirectoryOption, target.dataset.reviewDirectoryValue)
+          if (target.dataset.reviewType) {
+            reviewState.courseType = target.dataset.reviewType
+            document.querySelectorAll('[data-review-type]').forEach((button) => button.setAttribute('aria-pressed', String(button === target)))
+            renderReviewCourses()
+            haptic()
             return
           }
           if (target.dataset.courseMode) openCourseMode(target.dataset.courseMode)
@@ -15493,7 +15909,7 @@
           if (target.dataset.openCourse) navigate('exam-course', { course: target.dataset.openCourse })
           if (target.dataset.examQuick) navigate('exam-saved', { mode: target.dataset.examQuick })
           if (target.dataset.materialId) navigate('material-detail', { materialId: target.dataset.materialId })
-          if (target.dataset.openReviewCourse) openReviewDetailModal(target.dataset.openReviewCourse)
+          if (target.dataset.openReviewCourse) openReviewDetailModal(target.dataset.openReviewCourse, { teacherHint: target.dataset.reviewTeacherHint || '' })
           if (target.dataset.shortlistCourse) toggleReviewShortlist(target.dataset.shortlistCourse)
           if (target.dataset.reviewDetailTab) {
             reviewState.detailTab = target.dataset.reviewDetailTab
@@ -15503,6 +15919,15 @@
           if (target.matches('[data-open-review-compose]')) {
             closeReviewDetailModal({ immediate: true, restoreFocus: false })
             navigate('review-compose')
+            return
+          }
+          if (target.dataset.reviewEdit) {
+            editOwnReview(target.dataset.reviewEdit)
+            return
+          }
+          if (target.dataset.reviewDelete) {
+            deleteOwnReview(target.dataset.reviewDelete, target)
+            return
           }
           if (target.dataset.reviewLike) {
             const next = target.getAttribute('aria-pressed') !== 'true'
@@ -15514,13 +15939,36 @@
             haptic(next ? 12 : 6)
           }
           if (target.dataset.reviewRating) setReviewRating(Number(target.dataset.reviewRating))
+          if (target.dataset.reviewTeacherFilter) {
+            updateReviewDetail(reviewState.courseId, target.dataset.reviewTeacherFilter === 'all' ? '' : target.dataset.reviewTeacherFilter)
+            haptic()
+            return
+          }
+          if (target.dataset.reviewTeacherChoice) {
+            reviewDraft.teacher = target.dataset.reviewTeacherChoice
+            reviewDraft.teacherIsNew = !teacherNames(findReviewCourse()).includes(reviewDraft.teacher)
+            document.querySelectorAll('[data-review-teacher-choice]').forEach((button) => button.setAttribute('aria-pressed', String(button === target)))
+            document.querySelector('#review-new-teacher-panel').hidden = true
+            document.querySelector('#review-form-error').hidden = true
+            haptic()
+            return
+          }
+          if (target.hasAttribute('data-open-new-teacher')) {
+            openNewTeacherEditor()
+            return
+          }
           if (target.hasAttribute('data-open-review-picker')) {
             openSheet('review', { trigger: target })
+            return
+          }
+          if (target.hasAttribute('data-open-course-request')) {
+            toggleCourseRequestPanel()
             return
           }
           if (target.dataset.reviewPickCourse) {
             const courseId = target.dataset.reviewPickCourse
             reviewState.courseId = courseId
+            reviewState.teacherFilter = target.dataset.reviewTeacherHint || 'all'
             dismissTransientOverlay('create-sheet', { afterClose: () => navigate('review-compose', { reviewCourse: courseId }) })
             return
           }
@@ -15626,15 +16074,40 @@
           resetReviewBrowse()
         })
 
+        document.querySelector('#review-course-sort').addEventListener('click', () => {
+          reviewState.courseSort = reviewState.courseSort === 'popular' ? 'rating' : 'popular'
+          const sortButton = document.querySelector('#review-course-sort')
+          sortButton.querySelector('span').textContent = reviewState.courseSort === 'popular' ? '评价最多' : '评分最高'
+          sortButton.setAttribute('aria-label', `课程排序，当前${sortButton.querySelector('span').textContent}`)
+          renderReviewCourses()
+          haptic()
+        })
+
         document.querySelector('#review-shortlist-trigger').addEventListener('click', () => {
           reviewState.shortlistOpen = !reviewState.shortlistOpen
           updateShortlistCount()
           haptic()
         })
 
-        document.querySelector('#review-shortlist-grade-pick').addEventListener('click', (event) => navigate('ai-pick', { trigger: event.currentTarget }))
-
         document.querySelector('#review-picker-search').addEventListener('input', (event) => renderReviewCoursePicker(event.target.value))
+        document.querySelector('#course-request-name').addEventListener('input', () => updateCourseRequestSimilar())
+        document.querySelector('#course-request-teacher').addEventListener('input', (event) => event.target.removeAttribute('aria-invalid'))
+        document.querySelector('#course-request-submit').addEventListener('click', submitCourseRequest)
+        document.querySelector('#review-new-teacher-confirm').addEventListener('click', confirmNewReviewTeacher)
+        document.querySelector('#review-new-teacher-input').addEventListener('input', (event) => event.target.removeAttribute('aria-invalid'))
+        document.querySelector('#review-new-teacher-input').addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault()
+            confirmNewReviewTeacher()
+          }
+        })
+        document.querySelector('#review-text-input').addEventListener('input', (event) => {
+          document.querySelector('#review-text-count').textContent = `${event.target.value.length} / 500`
+          if (event.target.value.trim().length >= 10) {
+            event.target.removeAttribute('aria-invalid')
+            document.querySelector('#review-form-error').hidden = true
+          }
+        })
 
         document.querySelectorAll('[data-review-detail-tab]').forEach((button) => button.addEventListener('click', () => {
           reviewState.detailTab = button.dataset.reviewDetailTab
